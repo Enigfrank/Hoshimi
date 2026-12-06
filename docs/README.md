@@ -1,19 +1,27 @@
-# Hoshimi
+# Hoshimi 快速导航
 
-Hoshimi（星见）非官方游戏模拟服务端，适合本地体验和熟人测试。
+> **Hoshimi（星见）**：深空之眼非官方游戏模拟服务端，专为本地单人体验与熟人联机打造。
 
-需要 Windows 64 位、游戏 PC 客户端和 PowerShell 7。[下载服务端](https://github.com/Enigfrank/Hoshimi/releases)时选择 `Hoshimi-windows-amd64-v[版本号].zip`，不要下载源码压缩包。
+---
 
-| 你想做什么 | 点这里 |
-|---|---|
-| 第一次玩 | [首次使用](quickstart.md)；[没有陪伴服账号](no-companion-account.md) |
-| 再次开服或回官服 | [日常启动](startup.md)；[切回官服](switch-official.md) |
-| 更新、保存进度 | [更新指南](update.md)；[备份与恢复](backup.md) |
-| 加角色、货币或导入进度 | [GM 指令](gm.md)；[官服存档导入](official-import.md) |
-| 连朋友的服 | [远程连接](remote.md) |
-| 了解玩法支持或调整设置 | [功能与限制](features.md)；[进阶设置](advanced.md) |
-| 报错或闪退 | [常见问题](troubleshooting.md)；[导出诊断包](diagnostics.md)；[问题上报](reporting.md) |
+## 我想做什么？（直接点击直达）
 
-从[首次使用](quickstart.md)开始操作。左侧可搜索正文；手机端点击左下角菜单展开导航。更新前请阅读对应版本的发布说明。
+| 你的诉求 | 传送门 | 核心亮点 |
+| :--- | :--- | :--- |
+| **第一次玩，小白从零开始** | [首次使用](quickstart.md) | 从下载到进游戏 5 分钟通关 |
+| **没有账号，进游戏缺资源** | [无陪伴服账号游玩教程](no-companion-account.md) | 放入清单一键补齐全部资源 |
+| **以后怎么再次开服** | [日常启动与关闭](startup.md) | 一行命令再次启动游戏 |
+| **想回官服做日常** | [切回官服教程](switch-official.md) | 一键切回官服，互不影响 |
+| **版本升级 / 保护存档** | [更新指南](update.md) ｜ [保存进度与备份](backup.md) | 存档资产绝不丢失 |
+| **加角色、全满配、发道具** | [GM 网页与聊天指令](gm.md) | 满配角色一键获取，任意调资源 |
+| **同步我官服的练度数据** | [官服存档导入（实验性）](official-import.md) | 官服角色刻印一键迁移到本地 |
+| **想和朋友联机一起玩** | [局域网与公网远程连接](remote.md) | GOST 轻松实现穿透联机 |
+|  **改端口 / 调周期 / 关统计** | [进阶设置与配置字典](advanced.md) | 定制化启动与端口管理 |
+|  **报错卡死 / 战斗闪退** | [常见问题速查](troubleshooting.md) ｜ [导出诊断包](diagnostics.md) | 90% 故障秒查自救 |
+| **给作者反馈 Bug** | [问题上报规范指南](reporting.md) | 规范提交 Issue，加速问题解决 |
 
-[发布内容与许可](about.md)
+---
+
+> [!TIP]
+> 手机端浏览时，可点击页面左下角或左上角菜单展开完整章节导航。  
+> 许可协议与发布说明见 [发布内容与许可声明](about.md)。

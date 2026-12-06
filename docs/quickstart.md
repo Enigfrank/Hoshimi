@@ -1,54 +1,82 @@
 # 首次使用
 
-以下命令均在 **PowerShell 7** 中执行。示例中 `E:\Hoshimi` 是服务端目录，`D:\Games\AetherGazer` 是包含 `AetherGazer.exe` 的游戏目录，请改为自己的路径，路径不要包含中文。
+>  **预计耗时**：5 ~ 10 分钟  
+>  **前置要求**：请使用 **PowerShell 7 (`pwsh`)**。所有命令中的路径请替换为你电脑上的真实路径，**路径中绝对不能包含中文字符**！
 
-## 1. 在 GitHub 下载
+---
 
-从 [GitHub Releases](https://github.com/Enigfrank/Hoshimi/releases) 下载支持当前客户端的 `Hoshimi-windows-amd64-v[版本号].zip` 并解压。目录中应有 `hoshimi.exe` 和 `scripts` 文件夹。
+## 极速通关步骤卡片
 
-## 2. 准备好客户端和 PowerShell 7
+```text
+[1. 下载解压]  [2. 环境就绪]  [3. 准备运行文件]  [4. 切换客户端]  [5. 开服畅玩]
+```
 
-- 用官方启动器完成 Windows 64 位 PC 客户端的基础安装，无需先登录官服。
-- 安装 [PowerShell 7](https://github.com/PowerShell/PowerShell/releases)。可用 `$PSVersionTable.PSVersion` 确认主版本号为 `7`。
-- 没有陪伴服账号或缺少资源清单时，先按[资源清单下载步骤](no-companion-account.md#_2-下载并放入资源清单)放入清单。
+---
 
-## 3. 准备运行文件
+## 1. 下载服务端
 
-退出游戏和启动器，保持联网，执行：
+前往 [GitHub Releases](https://github.com/Enigfrank/Hoshimi/releases)，找到对应版本的发布包：
+- 下载文件名类似于：`Hoshimi-windows-amd64-v[版本号].zip`
+- 解压到不含中文的目录（例如 `E:\Hoshimi`）。解压后目录下应能看到 `hoshimi.exe` 和 `scripts/` 文件夹。
+
+---
+
+## 2. 准备客户端与环境
+
+1. **官方客户端**：使用官方启动器完成 PC 客户端（Windows 64位）的基础安装，**不需要提前登录官服**。
+2. **PowerShell 7**：从微软官方安装 [PowerShell 7](https://github.com/PowerShell/PowerShell/releases)。在终端运行 `$PSVersionTable.PSVersion`，确认版本号为 7.x。
+3. **没有陪伴服账号？**：如果你没有陪伴服账号无法更新游戏资源，先参考 [无陪伴服账号游玩教程](no-companion-account.md#_2-下载并放入资源清单) 把清单放入客户端。
+
+---
+
+## 3. 准备服务端运行文件（核心一步）
+
+退出游戏和官方启动器，保持网络连接。在 PowerShell 7 中执行：
 
 ```powershell
 Set-Location 'E:\Hoshimi'
 .\hoshimi.exe prepare --download-missing --client-dir 'D:\Games\AetherGazer'
 ```
 
-出现“准备完成”，服务端目录生成 `runtime` 和 `config.json` 后再继续。正常只需准备一次，客户端更新后需重新执行。
+> [!NOTE]
+> - **命令作用**：从客户端提取 Lua 并自动补齐必要配置。
+> - **完成标志**：终端显示 **“准备完成”**，并且服务端目录下成功生成了 `runtime` 和 `config.json` 文件夹/文件。
+> - **进阶参数**：
+>   - 想要一次性下载所有语言语音和剧情视频？追加 `--all` 参数（需要数十 GB 磁盘空间）。
+>   - 如果中途网络中断报错？重新跑一遍该命令即可断点续传。
+>   - 已经下好了完整资源、仅离线重做？去掉 `--download-missing`。
 
-默认只下载必要资源，其余在游玩时下载。Hoshimi **0.0.10 或更新版本**可追加 `--all` 提前下载全部清单资源，通常需要数十 GB 空间，详见[资源下载](no-companion-account.md#_3-无需官服登录补齐资源)。下载中断后重跑同一命令即可继续；已有完整资源、仅离线重新准备时，可去掉 `--download-missing`。
+---
 
-## 4. 切换客户端
+## 4. 切换客户端到本地服
 
-保持游戏关闭，执行：
+保持游戏客户端关闭，在 PowerShell 7 中执行切服脚本：
 
 ```powershell
 .\scripts\switch-client.ps1 -Mode Local -ClientDir 'D:\Games\AetherGazer'
 ```
 
-出现“已切换：本地服”后再开服。首次切换会保存官服恢复备份，请保留 `data/client-switch/`。提示需要管理员权限时，用管理员身份打开 PowerShell 7 重试。
+- 看到终端输出 **“已切换：本地服”** 后再进行下一步。
+- 首次切换会自动在 `data/client-switch/` 保存官服还原备份，请妥善保管该文件夹！
+-  若提示权限不足，请右键选择「以管理员身份运行」打开 PowerShell 7 重新执行。
 
-## 5. 启动 Hoshimi，进入游戏
+---
+
+## 5. 启动 Hoshimi 并开玩！
+
+在服务端目录下直接启动：
 
 ```powershell
 .\hoshimi.exe
 ```
 
-首次启动按提示回车继续；[可选使用统计](advanced.md#可选使用统计)只有输入 `y` 才开启，回车默认关闭。
+1. **首次启动交互**：按回车继续；使用统计默认直接回车即可关闭（输入 `y` 才会开启）。
+2. **自动拉起游戏**：当看到终端输出 `Hoshimi 服务已启动` 后，程序会自动启动深空之眼并注入日志扩展！*(旧版本若未自动打开，可手动双击 `AetherGazer.exe`)*。
+3. **游戏内登录**：
+   - 登录方式选择 **「密码登录」**；
+   - “手机号”一栏填写你自定义的**私服账号名**（随意输入英文/数字）；
+   - 输入你设定的密码（新账号直接输入即自动注册并记住该密码）。
 
-出现“`Hoshimi 服务已启动`”后等待游戏打开。支持自动启动的版本会同时保存[客户端日志](diagnostics.md#手动查找日志)；旧版未自动打开时，手动运行 `AetherGazer.exe`。
-
-1. 在游戏中选择 **密码登录**。
-2. “手机号”填写你要使用的**私服账号名**，输入单独设置的密码。
-3. 登录；账号不存在时自动注册，已有账号需要密码正确。
-
-普通新号为客户端最大等级，初始体力 100，货币和材料为零。想体验满配可使用 `Developer` 账号，首次登录设置该账号密码；也可使用 [GM 指令](gm.md)。
-
-游玩时保持服务端窗口开启，首次加载缺失资源可能需要等待下载。按 `Ctrl+C` 停服，游戏不会随之关闭。
+> [!TIP]
+> - **全角色与全养成**：新注册账号初始货币为 0。如果想直接满配体验，可以直接登录账号名 `Developer`（首次输入密码即完成绑定），或者在世界聊天发送 [GM 指令](gm.md)！
+> - **怎么退出**：在服务端黑窗口按 `Ctrl+C` 即可安全停服（游戏进程不会被强杀）。
