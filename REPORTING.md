@@ -19,9 +19,9 @@
 
 ## 上报前先自查 30 秒
 
-1. **查阅常见问题**：浏览 [官方常见问题速查](https://enigfrank.github.io/Hoshimi/#/troubleshooting)，90% 的端口、路径与环境问题这里都有解答。
-2. **确认功能支持**：查看 [功能与限制说明](https://enigfrank.github.io/Hoshimi/#/features)，确认你玩的模块当前版本是否已开放。
-3. **搜搜已有 Issue**：在 [GitHub Issues](https://github.com/Enigfrank/Hoshimi/issues) 搜关键词。若已有同类问题，直接在楼下补充你的日志；不要重复发帖。
+1. **查阅常见问题**：浏览 [官方常见问题速查](https://hoshimi.ecso.top/#/troubleshooting)，90% 的端口、路径与环境问题这里都有解答。
+2. **确认功能支持**：查看 [功能与限制说明](https://hoshimi.ecso.top/#/features)，确认你玩的模块当前版本是否已开放。
+3. **搜搜已有 Issue**：在 [GitHub Issues](https://github.com/AGHoshimi/Hoshimi/issues) 搜关键词。若已有同类问题，直接在楼下补充你的日志；不要重复发帖。
 
 > [!CAUTION]
 >  **千万别随便删档**：排查问题切忌为了省事删除 `data/` 存档或覆盖 `data/client-switch/` 切服备份，否则进度将永远无法恢复！
@@ -95,7 +95,7 @@ Set-Location 'E:\Hoshimi'
 
 ## 一键复制上报模板
 
-复制下方模板，前往 [新建 Issue 页面](https://github.com/Enigfrank/Hoshimi/issues/new) 发帖：
+复制下方模板，前往 [新建 Issue 页面](https://github.com/AGHoshimi/Hoshimi/issues/new) 发帖：
 
 ```markdown
 ### 基础环境

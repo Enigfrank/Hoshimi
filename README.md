@@ -7,9 +7,9 @@
 
 ## 核心信息导航
 
-- **程序下载**：前往 [GitHub Releases](https://github.com/Enigfrank/Hoshimi/releases)，下载最新版的 `Hoshimi-windows-amd64-v[版本号].zip`。
+- **程序下载**：前往 [GitHub Releases](https://github.com/AGHoshimi/Hoshimi/releases)，下载最新版的 `Hoshimi-windows-amd64-v[版本号].zip`。
 - **在线文档**：[Hoshimi 文档中心](https://hoshimi.ecso.top)（新手推荐直奔 [首次使用安装教程](https://hoshimi.ecso.top/#/quickstart)）。
-- **开源仓库**：[Hoshimi-Public 开源代码库](https://github.com/Enigfrank/Hoshimi-Public)。
+- **开源仓库**：[Hoshimi-Public 开源代码库](https://github.com/AGHoshimi/Hoshimi-Public)。
 - **没有官服账号？**：按 [无陪伴服账号游玩教程](https://hoshimi.ecso.top/#/no-companion-account) 放入资源清单，支持免登录直接补齐资源；支持执行 `prepare --download-missing --all` 一键预下载主清单及全语言语音、剧情与音视频。
 - **运行环境**：
   - Windows 64 位操作系统；
@@ -17,7 +17,7 @@
   - [PowerShell 7](https://github.com/PowerShell/PowerShell/releases)；
   -  **严正提醒**：服务端与游戏路径千万不要包含任何中文字符！
 - **更新前必看**：更新版本前务必先退出游戏、停止服务端，并完整备份 `data/`、`config.json` 与 `runtime/`。
-- **问题反馈**：遇到异常请先阅读 [问题上报指南](REPORTING.md)，再提交 [GitHub Issue](https://github.com/Enigfrank/Hoshimi/issues)。
+- **问题反馈**：遇到异常请先阅读 [问题上报指南](REPORTING.md)，再提交 [GitHub Issue](https://github.com/AGHoshimi/Hoshimi/issues)。
 
 >  交流与反馈：[点击加入 QQ 交流群](https://qm.qq.com/q/qXXTrw69Mc) ｜ 完整教程 Markdown 源码位于 [docs/ 目录](docs/README.md)
 
