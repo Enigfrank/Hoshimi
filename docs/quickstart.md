@@ -1,104 +1,54 @@
 # 首次使用
 
-没有陪伴服账号、无法下载游戏内资源时，先按[无陪伴服账号游玩教程](no-companion-account.md)下载并放入资源清单，再完成准备和切服。
+以下命令均在 **PowerShell 7** 中执行。示例中 `E:\Hoshimi` 是服务端目录，`D:\Games\AetherGazer` 是包含 `AetherGazer.exe` 的游戏目录，请改为自己的路径，路径不要包含中文。
 
 ## 1. 在 GitHub 下载
 
-在本项目的 GitHub 页面：
-
-1. 在 [GitHub Releases](https://github.com/Enigfrank/Hoshimi/releases) 选择支持当前客户端的版本，下载 `Hoshimi-windows-amd64-v[版本号].zip`。
-2. 解压到你选择的文件夹，例如 `E:\Hoshimi`。
-
-**成功标志：** 解压后的文件夹中有 `hoshimi.exe` 和 `scripts` 文件夹。
-
-后面的命令都在包含 `hoshimi.exe` 的文件夹中执行。下文用 `E:\Hoshimi` 举例，你可以换成自己的路径。
-
-路径不要包含中文。启动时会检查 EXE 所在目录、当前工作目录，以及实际使用的配置、存档、运行文件、客户端资源和 Lua 动态库目录；检测到中文会显示具体位置、给出处理办法并退出，不创建日志或初始化服务。请迁移目录并更新 `config.json`、启动参数或环境变量后重试。
-
+从 [GitHub Releases](https://github.com/Enigfrank/Hoshimi/releases) 下载支持当前客户端的 `Hoshimi-windows-amd64-v[版本号].zip` 并解压。目录中应有 `hoshimi.exe` 和 `scripts` 文件夹。
 
 ## 2. 准备好客户端和 PowerShell 7
 
-需要这两样：
-
-- Windows 64 位 PC 游戏客户端。先用官方启动器完成基础安装，无需先登录官服或取得陪伴服权限；游戏内缺失资源可在下一步补齐。
-- [PowerShell 7](https://github.com/PowerShell/PowerShell/releases)。
-
-找到游戏文件夹，里面应有 <strong><code>AetherGazer.exe</code></strong>。记下这个文件夹的完整路径。
-
-打开 **PowerShell 7**，执行：
-
-```powershell
-$PSVersionTable.PSVersion
-```
-
-**成功标志：** 主版本号是 `7`。后面所有命令都在 PowerShell 7 中执行。
+- 用官方启动器完成 Windows 64 位 PC 客户端的基础安装，无需先登录官服。
+- 安装 [PowerShell 7](https://github.com/PowerShell/PowerShell/releases)。可用 `$PSVersionTable.PSVersion` 确认主版本号为 `7`。
+- 没有陪伴服账号或缺少资源清单时，先按[资源清单下载步骤](no-companion-account.md#_2-下载并放入资源清单)放入清单。
 
 ## 3. 准备运行文件
 
-先退出游戏。下面两行，**只改引号里的路径**：
+退出游戏和启动器，保持联网，执行：
 
 ```powershell
 Set-Location 'E:\Hoshimi'
 .\hoshimi.exe prepare --download-missing --client-dir 'D:\Games\AetherGazer'
 ```
 
-- 第一行：包含 `hoshimi.exe` 的文件夹。
-- 第二行：包含 `AetherGazer.exe` 的游戏文件夹。
+出现“准备完成”，服务端目录生成 `runtime` 和 `config.json` 后再继续。正常只需准备一次，客户端更新后需重新执行。
 
-保持联网，等待完成。此命令查询官方公开资源清单，下载必要脚本、寻址表和语音清单，并核对资源大小与 MD5；不会首次下载全部模型和音视频。不读取官服登录缓存，也无需官服账号。中断后可重新执行同一命令续传。
+默认只下载必要资源，其余在游玩时下载。Hoshimi **0.0.10 或更新版本**可追加 `--all` 提前下载全部清单资源，通常需要数十 GB 空间，详见[资源下载](no-companion-account.md#_3-无需官服登录补齐资源)。下载中断后重跑同一命令即可继续；已有完整资源、仅离线重新准备时，可去掉 `--download-missing`。
 
-Hoshimi **0.0.10 或更新版本**可在上述准备命令中追加 `--all`，预下载当前主清单及全部语言语音清单中的资源。全量下载通常涉及数十 GB，会显示总量和校验进度，并复用完整的客户端文件和服务端缓存。详见[无需官服登录补齐资源](no-companion-account.md#_3-无需官服登录补齐资源)。
+## 4. 切换客户端
 
-基础安装必须包含 `AetherGazer.exe` 和 `AetherGazer_Data/Plugins/x86_64/tolua.dll`，缺少时先用启动器修复。准备还需要 `AetherGazer_Data/StreamingAssets/Windows/AssetHash_Info.bytes`，缺少时按[资源清单下载步骤](no-companion-account.md#_2-下载并放入资源清单)放入与客户端匹配的清单。
+保持游戏关闭，执行：
 
-已有完整资源、只需离线重新准备时，可去掉 `--download-missing`，继续使用原来的 `prepare --client-dir 'D:\Games\AetherGazer'`。
+```powershell
+.\scripts\switch-client.ps1 -Mode Local -ClientDir 'D:\Games\AetherGazer'
+```
 
-**成功标志：** 出现“准备完成”，EXE 旁边生成 `runtime` 文件夹和 `config.json`。
+出现“已切换：本地服”后再开服。首次切换会保存官服恢复备份，请保留 `data/client-switch/`。提示需要管理员权限时，用管理员身份打开 PowerShell 7 重试。
 
-`runtime/` 保存本机提取的脚本、协议表、配置表和 Lua 动态库
-
-正常情况下只准备一次。游戏更新后，再执行这一步。
-
-## 4. 启动服务端
-
-在刚才的窗口执行：
+## 5. 启动 Hoshimi，进入游戏
 
 ```powershell
 .\hoshimi.exe
 ```
 
-每次启动会先显示服务端版本和编译时间。首次启动会显示免费软件提示和交流频道。**按回车继续**，以后启动无需再次确认。
+首次启动按提示回车继续；[可选使用统计](advanced.md#可选使用统计)只有输入 `y` 才开启，回车默认关闭。
 
-首次开服还会单独询问是否允许[可选设备使用统计](advanced.md#可选使用统计)：通过 Umami Cloud 收集 HWID 哈希、环境与进程运行指标，仅输入 `y` 才同意，按回车默认关闭；选择会保存，后续可随时关闭。统计平台连接失败不影响开服。
+出现“`Hoshimi 服务已启动`”后等待游戏打开。支持自动启动的版本会同时保存[客户端日志](diagnostics.md#手动查找日志)；旧版未自动打开时，手动运行 `AetherGazer.exe`。
 
-**成功标志：** 出现“`Hoshimi 服务已启动`”。
+1. 在游戏中选择 **密码登录**。
+2. “手机号”填写你要使用的**私服账号名**，输入单独设置的密码。
+3. 登录；账号不存在时自动注册，已有账号需要密码正确。
 
-**保持这个窗口开着。** 关闭窗口会停止服务端。
+普通新号为客户端最大等级，初始体力 100，货币和材料为零。想体验满配可使用 `Developer` 账号，首次登录设置该账号密码；也可使用 [GM 指令](gm.md)。
 
-## 5. 切换客户端，进入游戏
-
-确认游戏已退出。**另开一个 PowerShell 7 窗口**，执行：
-
-```powershell
-Set-Location 'E:\Hoshimi'
-.\scripts\switch-client.ps1 -Mode Local -ClientDir 'D:\Games\AetherGazer'
-```
-
-路径与第 3 步相同。首次切换需要保留原始官服入口和 SDK 文件，脚本会保存恢复备份；无需登录官服。
-
-**成功标志：** 出现“已切换：本地服”。
-
-然后：
-
-1. 直接打开游戏文件夹中的 `AetherGazer.exe`。
-2. 选择 **密码登录**。
-3. 在“手机号”输入框填写你想用的**私服账号名**。
-4. 输入密码，登录。
-
-**账号不存在会自动注册。已有账号需要密码正确。** 请为私服单独设置密码。
-
-普通新号直接使用客户端最大等级，初始体力为 100，货币和材料为零。跳过操作引导，剧情入口全部解锁，默认零星。
-
-想体验满配，用 `Developer` 账号。第一次登录时输入的密码会成为这个账号的密码。
-
-登录由私服验证。默认 `proxy` 模式下，清单中缺失或损坏的游戏资源由服务端从官方 HTTPS CDN 下载，大小和 MD5 校验通过后缓存并提供给客户端。首次进入尚未缓存的场景可能需要等待下载。
+游玩时保持服务端窗口开启，首次加载缺失资源可能需要等待下载。按 `Ctrl+C` 停服，游戏不会随之关闭。
